@@ -1,5 +1,7 @@
 package snooker4j;
 
+import java.util.ArrayList;
+
 import jgame.JGColor;
 import jgame.platform.JGEngine;
 
@@ -14,6 +16,7 @@ public class PoolGame extends JGEngine {
 	private double power = 0;
 	private final double MAX_POWER = 100;
 	private CueBall cueBall;
+	ArrayList<Ball> ball = new ArrayList<>();
 
 	private final int POWER_X = 1150;
 	private final int POWER_Y = 100;
@@ -39,18 +42,15 @@ public class PoolGame extends JGEngine {
 
 		// Wooden shaft
 		setColor(new JGColor(215, 173, 119));
-		drawRect(CUE_X - 4, y, 8, CUE_LENGTH,
-				true, false);
+		drawRect(CUE_X - 4, y, 8, CUE_LENGTH, true, false);
 
 		// Dark handle
 		setColor(new JGColor(65, 40, 25));
-		drawRect(CUE_X - 7, y + 180, 14, 100,
-				true, false);
+		drawRect(CUE_X - 7, y + 180, 14, 100, true, false);
 
 		// Blue cue tip
 		setColor(JGColor.blue);
-		drawRect(CUE_X - 4, y - 5, 8, 5, true,
-				false);
+		drawRect(CUE_X - 4, y - 5, 8, 5, true, false);
 	}
 
 	public void updatePowerCue() {
@@ -65,11 +65,8 @@ public class PoolGame extends JGEngine {
 			// Check if the player clicked the cue
 			if (!dragging) {
 
-				boolean insideCue = Math
-						.abs(mouseX - CUE_X) <= 15
-						&& mouseY >= CUE_Y - 5
-						&& mouseY <= CUE_Y
-								+ CUE_LENGTH;
+				boolean insideCue = Math.abs(mouseX - CUE_X) <= 15
+						&& mouseY >= CUE_Y - 5 && mouseY <= CUE_Y + CUE_LENGTH;
 
 				if (insideCue) {
 					dragging = true;
@@ -79,18 +76,15 @@ public class PoolGame extends JGEngine {
 
 			// Follow the mouse vertically
 			if (dragging) {
-				pullback = Math.max(0, Math.min(
-						MAX_PULLBACK,
-						mouseY - dragStartY));
+				pullback = Math.max(0,
+						Math.min(MAX_PULLBACK, mouseY - dragStartY));
 			}
 
 		} else if (dragging) {
 
-			double power = pullback
-					/ MAX_PULLBACK;
+			double power = pullback / MAX_PULLBACK;
 
-			System.out.println(
-					"Shot power: " + power);
+			System.out.println("Shot power: " + power);
 
 			// Shoot the ball here later
 
@@ -102,13 +96,11 @@ public class PoolGame extends JGEngine {
 	public void drawPowerBar() {
 
 		double percentage = power / MAX_POWER;
-		double fillHeight = POWER_HEIGHT
-				* percentage;
+		double fillHeight = POWER_HEIGHT * percentage;
 
 		// Background
 		setColor(new JGColor(30, 30, 30));
-		drawRect(POWER_X, POWER_Y, POWER_WIDTH,
-				POWER_HEIGHT, true, false);
+		drawRect(POWER_X, POWER_Y, POWER_WIDTH, POWER_HEIGHT, true, false);
 
 		// Dynamic fill colour
 		if (percentage >= 0.8) {
@@ -120,16 +112,12 @@ public class PoolGame extends JGEngine {
 		}
 
 		// Power indicator
-		drawRect(POWER_X,
-				POWER_Y + POWER_HEIGHT
-						- fillHeight,
-				POWER_WIDTH, fillHeight, true,
-				false);
+		drawRect(POWER_X, POWER_Y + POWER_HEIGHT - fillHeight, POWER_WIDTH,
+				fillHeight, true, false);
 
 		// White outline
 		setColor(JGColor.white);
-		drawRect(POWER_X, POWER_Y, POWER_WIDTH,
-				POWER_HEIGHT, false, false);
+		drawRect(POWER_X, POWER_Y, POWER_WIDTH, POWER_HEIGHT, false, false);
 	}
 
 	public void drawTable() {
@@ -142,8 +130,7 @@ public class PoolGame extends JGEngine {
 
 		// Playing surface
 		setColor(new JGColor(40, 131, 84));
-		drawRect(100, 100, 1000, 500, true,
-				false);
+		drawRect(100, 100, 1000, 500, true, false);
 	}
 
 	public PoolGame() {
@@ -152,8 +139,7 @@ public class PoolGame extends JGEngine {
 
 	@Override
 	public void initCanvas() {
-		setCanvasSettings(1, 1, WIDTH, HEIGHT,
-				JGColor.white,
+		setCanvasSettings(1, 1, WIDTH, HEIGHT, JGColor.white,
 				new JGColor(34, 39, 46), null);
 	}
 
@@ -162,6 +148,9 @@ public class PoolGame extends JGEngine {
 		setFrameRate(60, 2);
 
 		cueBall = new CueBall(350, 350, 12);
+
+		ball = new ArrayList<>();
+		ball.add(new Ball(600, 350, 12, JGColor.black));
 	}
 
 	@Override
@@ -185,6 +174,11 @@ public class PoolGame extends JGEngine {
 		if (isDoneDrawing) {
 			if (cueBall != null) {
 				cueBall.paint();
+			}
+
+			for (Ball _ball : ball) {
+				_ball.paint();
+
 			}
 			drawPowerCue();
 		}

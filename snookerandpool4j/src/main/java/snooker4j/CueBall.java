@@ -7,8 +7,7 @@ public class CueBall extends JGObject {
 
 	private final double radius;
 
-	public CueBall(double x, double y,
-			double radius) {
+	public CueBall(double x, double y, double radius) {
 		super("cueball", true, x, y, 1, null);
 
 		this.radius = radius;
@@ -16,10 +15,10 @@ public class CueBall extends JGObject {
 
 	@Override
 	public void paint() {
+
 		eng.setColor(JGColor.white);
 
-		eng.drawOval(x, y, radius * 2, radius * 2,
-				true, true);
+		eng.drawOval(x, y, radius * 2, radius * 2, true, true);
 	}
 
 	@Override
