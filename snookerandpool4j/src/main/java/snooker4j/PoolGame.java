@@ -8,6 +8,7 @@ import jgame.platform.JGEngine;
 public class PoolGame extends JGEngine {
 
 	public static final int WIDTH = 1200;
+	public boolean isCueBallInPlay = false;
 	public static final int HEIGHT = 700;
 	public static final int LEFT = 100;
 	public static final int RIGHT = 1100;
@@ -35,6 +36,7 @@ public class PoolGame extends JGEngine {
 	private final int CUE_Y = 150;
 	private final int CUE_LENGTH = 280;
 	private final int CUE_WIDTH = 12;
+	private CueStick cueStick;
 
 	public void drawPowerCue() {
 
@@ -51,6 +53,39 @@ public class PoolGame extends JGEngine {
 		// Blue cue tip
 		setColor(JGColor.blue);
 		drawRect(CUE_X - 4, y - 5, 8, 5, true, false);
+		drawRect(CUE_X - 4, y - 5, 8, 5, true, false);
+
+	}
+
+	public void drawRaycast() {
+		if (cueBall.isMoving())
+			return;
+		double x = cueBall.x;
+		double y = cueBall.y;
+
+		double dx = cueStick.getDirectionX();
+		double dy = cueStick.getDirectionY();
+
+		double tx = Double.POSITIVE_INFINITY;
+		double ty = Double.POSITIVE_INFINITY;
+
+		if (dx > 0)
+			tx = (RIGHT - x) / dx;
+		else if (dx < 0)
+			tx = (LEFT - x) / dx;
+
+		if (dy > 0)
+			ty = (BOTTOM - y) / dy;
+		else if (dy < 0)
+			ty = (TOP - y) / dy;
+
+		double t = Math.min(tx, ty);
+
+		setColor(JGColor.white);
+
+		for (double i = 15; i < t; i += 12) {
+			drawOval(x + dx * i, y + dy * i, 3, 3, true, true);
+		}
 	}
 
 	public void updatePowerCue() {
@@ -78,12 +113,18 @@ public class PoolGame extends JGEngine {
 			if (dragging) {
 				pullback = Math.max(0,
 						Math.min(MAX_PULLBACK, mouseY - dragStartY));
+				pullback = Math.max(0,
+						Math.min(MAX_PULLBACK, mouseY - dragStartY));
+				System.out.println(pullback);
 			}
 
 		} else if (dragging) {
 
 			double power = pullback / MAX_PULLBACK;
 
+			System.out.println("Shot power: " + power);
+			power = pullback / MAX_PULLBACK;
+			cueBall.shoot(power, cueStick.getAngle());
 			System.out.println("Shot power: " + power);
 
 			// Shoot the ball here later
@@ -151,6 +192,7 @@ public class PoolGame extends JGEngine {
 
 		ball = new ArrayList<>();
 		ball.add(new Ball(600, 350, 12, JGColor.black));
+		cueStick = new CueStick(cueBall);
 	}
 
 	@Override
@@ -167,6 +209,7 @@ public class PoolGame extends JGEngine {
 
 		// Wooden frame
 		drawTable();
+		drawRaycast();
 
 		drawPowerBar();
 		isDoneDrawing = true;
@@ -178,7 +221,9 @@ public class PoolGame extends JGEngine {
 
 			for (Ball _ball : ball) {
 				_ball.paint();
-
+			}
+			if (cueStick != null) {
+				cueStick.paint();
 			}
 			drawPowerCue();
 		}
