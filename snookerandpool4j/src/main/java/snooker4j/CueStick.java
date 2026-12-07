@@ -26,6 +26,12 @@ public class CueStick extends JGObject {
 
 	@Override
 	public void move() {
+		if (ball.isMoving()) {
+			dragging = false;
+			previousPressed = eng
+					.getMouseButton(1);
+			return;
+		}
 
 		x = ball.x;
 		y = ball.y;
@@ -60,6 +66,8 @@ public class CueStick extends JGObject {
 	@Override
 	public void paint() {
 
+		if (ball.isMoving())
+			return;
 		double dx = Math.cos(angle);
 		double dy = Math.sin(angle);
 

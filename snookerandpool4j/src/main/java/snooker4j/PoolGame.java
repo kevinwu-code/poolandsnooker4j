@@ -6,6 +6,7 @@ import jgame.platform.JGEngine;
 public class PoolGame extends JGEngine {
 
 	public static final int WIDTH = 1200;
+	public boolean isCueBallInPlay = false;
 	public static final int HEIGHT = 700;
 	public static final int LEFT = 100;
 	public static final int RIGHT = 1100;
@@ -56,6 +57,8 @@ public class PoolGame extends JGEngine {
 	}
 
 	public void drawRaycast() {
+		if (cueBall.isMoving())
+			return;
 		double x = cueBall.x;
 		double y = cueBall.y;
 
@@ -120,7 +123,8 @@ public class PoolGame extends JGEngine {
 		} else if (dragging) {
 
 			power = pullback / MAX_PULLBACK;
-
+			cueBall.shoot(power,
+					cueStick.getAngle());
 			System.out.println(
 					"Shot power: " + power);
 
