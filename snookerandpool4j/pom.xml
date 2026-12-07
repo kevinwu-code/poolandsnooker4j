@@ -3,4 +3,11 @@
   <groupId>ca</groupId>
   <artifactId>snookerandpool4j</artifactId>
   <version>0.0.1-SNAPSHOT</version>
+   <dependencies>
+		<dependency>
+			<groupId>org.13thmonkey</groupId>
+			<artifactId>jgame</artifactId>
+			<version>[3.6.4-SNAPSHOT,]</version>
+		</dependency>
+	</dependencies>
 </project>
