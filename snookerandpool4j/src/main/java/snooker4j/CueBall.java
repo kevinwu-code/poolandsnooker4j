@@ -55,6 +55,11 @@ public class CueBall extends JGObject {
 		}
 	}
 
+	/*
+	 * find "N" unit vector: dx = ball2.x - ball1.x dy = ball2.y-ball1.y find
+	 * multiple: MAth.sqrt(dx^dx+dy*dy) n:(dx/multiple,dy/multiple)
+	 */
+
 	public void shoot(double power,
 			double angle) {
 
