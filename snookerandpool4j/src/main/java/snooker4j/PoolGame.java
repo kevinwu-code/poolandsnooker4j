@@ -7,6 +7,7 @@ import lib.PoolTable;
 import lib.PowerBar;
 import lib.PowerController;
 import lib.Raycast;
+import lib.TestBall;
 
 public class PoolGame extends JGEngine {
 
@@ -59,12 +60,17 @@ public class PoolGame extends JGEngine {
 	@Override
 	public void paintFrame() {
 
+		TestBall testBall = new TestBall(200, 200,
+				12, JGColor.black, 1);
+
 		if (table == null)
 			return;
 
 		table.paint();
 
 		Raycast.paint(this, cueBall, cueStick);
+
+		testBall.paint();
 
 		powerBar.paint(
 				powerController.getPower());
