@@ -19,6 +19,9 @@ public class Ball extends JGObject {
 	public void paint() {
 		eng.setColor(color);
 		eng.drawOval(x, y, radius * 2, radius * 2, true, true);
+		
+		eng.setColor(JGColor.white);
+		eng.drawOval(x, y, radius, radius, true, true);
 	}
 
 	@Override
