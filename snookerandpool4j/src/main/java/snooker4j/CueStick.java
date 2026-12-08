@@ -2,6 +2,7 @@ package snooker4j;
 
 import jgame.JGColor;
 import jgame.JGObject;
+import lib.CueBall;
 
 public class CueStick extends JGObject {
 
