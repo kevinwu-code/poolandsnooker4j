@@ -1,12 +1,17 @@
 package snooker4j;
 
+import java.util.ArrayList;
+
 import jgame.JGColor;
 import jgame.platform.JGEngine;
+import lib.Ball;
 import lib.CueBall;
 import lib.PoolTable;
 import lib.PowerBar;
 import lib.PowerController;
 import lib.Raycast;
+import lib.SolidBall;
+import lib.StripeBall;
 
 public class PoolGame extends JGEngine {
 
@@ -19,6 +24,7 @@ public class PoolGame extends JGEngine {
 
 	private PowerController powerController;
 	private PowerBar powerBar;
+	private ArrayList<Ball> ball = new ArrayList<>();
 
 	public PoolGame() {
 		initEngine(WIDTH, HEIGHT);
@@ -46,6 +52,35 @@ public class PoolGame extends JGEngine {
 				this, cueBall, cueStick);
 
 		powerBar = new PowerBar(this);
+		
+		ball = new ArrayList<>();
+		
+		
+		ball.add(new SolidBall (780,350,12,JGColor.yellow));
+		
+		ball.add(new SolidBall (802,363,12,JGColor.red));
+		ball.add(new StripeBall(802,337,12,JGColor.red));
+		
+		ball.add(new StripeBall (824,376,12,JGColor.green));
+		ball.add(new SolidBall (824,350,12,JGColor.black));
+		ball.add(new SolidBall (824,324,12,JGColor.green));
+		
+		
+		ball.add(new StripeBall (846,389,12,JGColor.yellow));
+		ball.add(new SolidBall (846,363,12,JGColor.purple));
+		ball.add(new StripeBall (846,337,12,JGColor.maroon));
+		ball.add(new StripeBall (846,311,12,JGColor.orange));
+		
+		ball.add(new StripeBall (868,402,12,JGColor.purple));
+		ball.add(new SolidBall (868,376,12,JGColor.orange));
+		ball.add(new StripeBall (868,350,12,JGColor.blue));
+		ball.add(new SolidBall (868,324,12,JGColor.blue));
+		ball.add(new SolidBall (868,298,12,JGColor.maroon));
+		
+		
+		
+		
+		
 	}
 
 	@Override
@@ -75,6 +110,11 @@ public class PoolGame extends JGEngine {
 			cueStick.paint();
 			powerController.paint();
 		}
+		
+		for(Ball ball : ball) {
+			ball.paint();
+		}
+		
 	}
 
 	public static void main(String[] args) {
