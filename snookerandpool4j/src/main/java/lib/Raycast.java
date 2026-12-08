@@ -1,56 +1,95 @@
 package lib;
 
+import java.util.List;
+
 import jgame.JGColor;
 import jgame.platform.JGEngine;
 import snooker4j.CueStick;
 
-public final class Raycast {
+public class Raycast {
 
-	private Raycast() {
+	private final JGEngine engine;
+	private final CueBall cueBall;
+	private final CueStick cueStick;
+	private final List<Ball> balls;
+
+	private static final double MAX_DISTANCE = 1500;
+	private static final double STEP = 1;
+
+	private double distance = 0;
+
+	public Raycast(JGEngine engine,
+			CueBall cueBall, CueStick cueStick,
+			List<Ball> balls) {
+
+		this.engine = engine;
+		this.cueBall = cueBall;
+		this.cueStick = cueStick;
+		this.balls = balls;
 	}
 
-	public static double distanceToWall(double x,
-			double y, double dx, double dy) {
+	public void update() {
 
-		double tx = Double.POSITIVE_INFINITY;
-		double ty = Double.POSITIVE_INFINITY;
+		distance = 0;
 
-		if (dx > 0)
-			tx = (PoolTable.RIGHT - x) / dx;
-		else if (dx < 0)
-			tx = (PoolTable.LEFT - x) / dx;
+		if (balls.stream()
+				.anyMatch(Ball::isMoving))
+			return;
 
-		if (dy > 0)
-			ty = (PoolTable.BOTTOM - y) / dy;
-		else if (dy < 0)
-			ty = (PoolTable.TOP - y) / dy;
+		double dx = cueStick.getDirectionX();
+		double dy = cueStick.getDirectionY();
 
-		return Math.min(tx, ty);
+		double radius = cueBall.getRadius();
+
+		for (double t = 0; t < MAX_DISTANCE; t += STEP) {
+
+			double x = cueBall.x + dx * t;
+			double y = cueBall.y + dy * t;
+
+			distance = t;
+
+			// Wall collision
+			if (CollisionHandler.intersectsWall(x,
+					y, radius))
+				return;
+
+			// Ball collision
+			for (Ball ball : balls) {
+
+				if (ball == cueBall)
+					continue;
+
+				if (CollisionHandler.intersects(x,
+						y, radius, ball)) {
+					return;
+				}
+			}
+		}
 	}
 
-	public static void paint(JGEngine engine,
-			CueBall ball, CueStick stick) {
+	public void paint() {
 
-		if (ball.isMoving())
+		if (cueBall.xspeed != 0
+				|| cueBall.yspeed != 0)
 			return;
 
-		double x = ball.x;
-		double y = ball.y;
-
-		double dx = stick.getDirectionX();
-		double dy = stick.getDirectionY();
-
-		double t = distanceToWall(x, y, dx, dy);
-
-		if (!Double.isFinite(t))
+		if (distance == 0)
 			return;
+
+		double dx = cueStick.getDirectionX();
+		double dy = cueStick.getDirectionY();
 
 		engine.setColor(JGColor.white);
 
-		for (double i = 15; i < t; i += 12) {
+		for (double t = 15; t < distance; t += 12) {
 
-			engine.drawOval(x + dx * i,
-					y + dy * i, 3, 3, true, true);
+			engine.drawOval(cueBall.x + dx * t,
+					cueBall.y + dy * t, 3, 3,
+					true, true);
 		}
+	}
+
+	public double getDistance() {
+		return distance;
 	}
 }

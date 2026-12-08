@@ -1,6 +1,7 @@
 package lib;
 
 import jgame.JGColor;
+import snooker4j.CollisionsIds;
 
 public class TestBall extends Ball {
 
@@ -10,7 +11,8 @@ public class TestBall extends Ball {
 			double radius, JGColor color,
 			int points) {
 
-		super("objectBall", x, y, radius, color);
+		super("objectBall", x, y, radius,
+				CollisionsIds.BALL, color);
 
 		this.points = points;
 	}

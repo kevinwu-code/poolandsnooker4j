@@ -1,6 +1,7 @@
 package lib;
 
 import jgame.JGColor;
+import snooker4j.CollisionsIds;
 
 public class CueBall extends Ball {
 
@@ -10,6 +11,7 @@ public class CueBall extends Ball {
 			double radius) {
 
 		super("cueBall", x, y, radius,
+				CollisionsIds.BALL,
 				JGColor.white);
 	}
 

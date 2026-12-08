@@ -13,12 +13,18 @@ public abstract class Ball extends JGObject {
 	private static final double STOP_THRESHOLD = 0.05;
 
 	public Ball(String name, double x, double y,
-			double radius, JGColor color) {
+			double radius, int COLLISION_ID,
+			JGColor color) {
 
-		super(name, true, x, y, 1, null);
+		super(name, true, x, y, COLLISION_ID,
+				null);
 
 		this.radius = radius;
 		this.color = color;
+
+		setBBox((int) -radius, (int) -radius,
+				(int) (radius * 2),
+				(int) (radius * 2));
 	}
 
 	@Override
