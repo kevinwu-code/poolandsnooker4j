@@ -16,6 +16,8 @@ import jgame.JGColor;
 import jgame.platform.JGEngine;
 import lib.Ball;
 import lib.CueBall;
+import lib.PhysicsEngine;
+import lib.PoolPockets;
 import lib.PoolTable;
 import lib.PowerBar;
 import lib.PowerController;
@@ -36,7 +38,9 @@ public class PoolGame extends JGEngine {
 	private Raycast raycast;
 
 	private PowerController powerController;
+	private PhysicsEngine pEngine;
 	private PowerBar powerBar;
+	private PoolPockets poolPockets;
 
 	public PoolGame() {
 		initEngine(WIDTH, HEIGHT);
@@ -54,6 +58,10 @@ public class PoolGame extends JGEngine {
 	public void initGame() {
 
 		setFrameRate(60, 2);
+
+		poolPockets = new PoolPockets(this);
+
+		pEngine = new PhysicsEngine(balls);
 
 		table = new PoolTable(this);
 
@@ -122,7 +130,7 @@ public class PoolGame extends JGEngine {
 
 	@Override
 	public void doFrame() {
-
+		pEngine.update();
 		moveObjects();
 
 		checkCollision(CollisionsIds.BALL,

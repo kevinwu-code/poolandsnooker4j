@@ -10,10 +10,14 @@ public class PoolTable {
 	public static final int TOP = 100;
 	public static final int BOTTOM = 600;
 
+	public PoolPockets poolpockets;
+
 	private final JGEngine engine;
 
 	public PoolTable(JGEngine engine) {
 		this.engine = engine;
+		this.poolpockets = new PoolPockets(
+				engine);
 	}
 
 	public void paint() {
@@ -32,5 +36,7 @@ public class PoolTable {
 		engine.setColor(new JGColor(40, 131, 84));
 		engine.drawRect(LEFT, TOP, RIGHT - LEFT,
 				BOTTOM - TOP, true, false);
+		// Draw pool pockets
+		poolpockets.paint();
 	}
 }
