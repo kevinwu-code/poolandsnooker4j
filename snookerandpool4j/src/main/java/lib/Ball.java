@@ -7,25 +7,41 @@ public abstract class Ball extends JGObject {
 
 	protected final double radius;
 	protected final JGColor color;
-	protected final int number;
+	protected int number;
 
 	private static final double FRICTION = 0.985;
 	private static final double RESTITUTION = 0.90;
 	private static final double STOP_THRESHOLD = 0.05;
 	
+
 	public Ball(String name, double x, double y,
-            double radius, JGColor color) {
-		this(name, x, y, radius, color, 0);
+			double radius, JGColor color,
+			 int COLLISION_ID) {
+		super(name, true, x, y, COLLISION_ID,
+				null);
+
+		this.radius = radius;
+		this.color = color;
+
+		setBBox((int) -radius, (int) -radius,
+				(int) (radius * 2),
+				(int) (radius * 2));
 	}
 
 	public Ball(String name, double x, double y,
-			double radius, JGColor color,int number) {
+			double radius, JGColor color,int number,
+			 int COLLISION_ID) {
 
-		super(name, true, x, y, 1, null);
+		super(name, true, x, y, COLLISION_ID,
+				null);
 
 		this.radius = radius;
 		this.color = color;
 		this.number = number;
+
+		setBBox((int) -radius, (int) -radius,
+				(int) (radius * 2),
+				(int) (radius * 2));
 	}
 
 	@Override

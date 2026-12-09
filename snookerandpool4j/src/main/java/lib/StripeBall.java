@@ -1,6 +1,9 @@
 package lib;
 
+import java.awt.Font;
+
 import jgame.JGColor;
+import jgame.JGFont;
 
 public class StripeBall extends Ball {
 
@@ -17,10 +20,17 @@ public class StripeBall extends Ball {
 				true, true);
 		
 		eng.setColor(color);
-		eng.drawOv(x + 1.5, y + 1, radius * 1.15, radius * 2, true, true);
+		eng.drawRect(x + 1.5, y + 1, radius * 1.15, radius * 2, true, true);
+		
+		eng.setColor(JGColor.white);
+		eng.drawOval(x, y, radius * 1.15, radius * 1.15, true, true);
 		
 		
+		eng.setFont(new JGFont("Arial", Font.BOLD, 10));
+		eng.setColor(JGColor.black);
+		eng.drawString(String.valueOf(number), x + 0.85, y - 2.2, 0);
 	}
+		
 	
 	
 
