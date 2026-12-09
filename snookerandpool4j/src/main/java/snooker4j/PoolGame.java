@@ -85,26 +85,26 @@ public class PoolGame extends JGEngine {
 		balls.add(cueBall);
 
 		// Row 1
-	balls.add(new SolidBall (780,350,12,YELLOW,1));
+		balls.add(new SolidBall (780,350,12,YELLOW,1, CollisionsIds.BALL));
+
+		balls.add(new SolidBall (802,363,12,RED,3,CollisionsIds.BALL));
+		balls.add(new StripeBall(802,337,12,RED,11,CollisionsIds.BALL));
 		
-		balls.add(new SolidBall (802,363,12,RED,3));
-		balls.add(new StripeBall(802,337,12,RED,11));
-		
-		balls.add(new StripeBall (824,376,12,GREEN,14));
-		balls.add(new SolidBall (824,350,12,BLACK,8));
-		balls.add(new SolidBall (824,324,12,GREEN,6));
+		balls.add(new StripeBall (824,376,12,GREEN,14,CollisionsIds.BALL));
+		balls.add(new SolidBall (824,350,12,BLACK,8,CollisionsIds.BALL));
+		balls.add(new SolidBall (824,324,12,GREEN,6,CollisionsIds.BALL));
 		
 		
-		balls.add(new StripeBall (846,389,12,YELLOW,2));
-		balls.add(new SolidBall (846,363,12,PURPLE,4));
-		balls.add(new StripeBall (846,337,12,MAROON,15));
-		balls.add(new StripeBall (846,311,12,ORANGE,13));
+		balls.add(new StripeBall (846,389,12,YELLOW,2,CollisionsIds.BALL));
+		balls.add(new SolidBall (846,363,12,PURPLE,4,CollisionsIds.BALL));
+		balls.add(new StripeBall (846,337,12,MAROON,15,CollisionsIds.BALL));
+		balls.add(new StripeBall (846,311,12,ORANGE,13,CollisionsIds.BALL));
 		
-		balls.add(new StripeBall (868,402,12,PURPLE,12));
-		balls.add(new SolidBall (868,376,12,ORANGE,5));
-		balls.add(new StripeBall (868,350,12,BLUE,10));
-		balls.add(new SolidBall (868,324,12,BLUE,2));
-		balls.add(new SolidBall (868,298,12,MAROON,7));
+		balls.add(new StripeBall (868,402,12,PURPLE,12,CollisionsIds.BALL));
+		balls.add(new SolidBall (868,376,12,ORANGE,5,CollisionsIds.BALL));
+		balls.add(new StripeBall (868,350,12,BLUE,10,CollisionsIds.BALL));
+		balls.add(new SolidBall (868,324,12,BLUE,2,CollisionsIds.BALL));
+		balls.add(new SolidBall (868,298,12,MAROON,7,CollisionsIds.BALL));
 	}
 
 	public boolean isAnyBallMoving() {

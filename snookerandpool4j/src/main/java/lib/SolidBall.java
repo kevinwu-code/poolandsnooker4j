@@ -7,8 +7,8 @@ import jgame.JGFont;
 
 public class SolidBall extends Ball {
 
-	public SolidBall(double x, double y, double radius, JGColor color,int number) {
-		super("SolidBall", x, y, radius, color,number);
+	public SolidBall(double x, double y, double radius, JGColor color,int number, int COLLISION_ID) {
+		super("SolidBall", x, y, radius, color,number,COLLISION_ID);
 		// TODO Auto-generated constructor stub
 	}
 
