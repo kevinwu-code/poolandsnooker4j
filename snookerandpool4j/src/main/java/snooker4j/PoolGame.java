@@ -116,6 +116,8 @@ public class PoolGame extends JGEngine {
 	public void doFrame() {
 
 		moveObjects();
+		
+		checkCollision(CollisionsIds.BALL, CollisionsIds.BALL);
 
 		if (!isAnyBallMoving()) {
 			powerController.update();

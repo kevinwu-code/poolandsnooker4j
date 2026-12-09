@@ -12,7 +12,6 @@ public abstract class Ball extends JGObject {
 	private static final double FRICTION = 0.985;
 	private static final double RESTITUTION = 0.90;
 	private static final double STOP_THRESHOLD = 0.05;
-	
 
 	public Ball(String name, double x, double y,
 			double radius, JGColor color,
@@ -61,7 +60,47 @@ public abstract class Ball extends JGObject {
 			yspeed = 0;
 		}
 	}
-
+	@Override
+	public void hit(JGObject other) {
+		if(other instanceof Ball ball) {
+		
+			double e = 0.9;
+			
+			double x1 = ball.x;
+			double y1 = ball.y;
+			double x2 = other.x;
+			double y2 = other.y;
+			
+			double Vx1 = ball.xspeed;
+			double Vy1 = ball.xspeed;
+			double Vx2 = other.xspeed;
+			double Vy2 = other.yspeed;
+			
+			double Vdx = Vx1-Vx2;
+			double Vdy = Vy1-Vy2;
+			
+			double dx = x1 - x2;
+			double dy = y1 - y2;
+			double hyp = Math.sqrt(dx*dx+dy*dy);
+			double nx = dx/hyp;
+			double ny = dy/hyp;
+			
+			double Coe = (1+e)/2*((Vdx*nx)+(Vdy*ny));
+			
+			double V1xn = Vx1 - Coe * nx;
+			double V1yn = Vy1 - Coe * ny;
+			
+			double V2xn = Vx2 + Coe * nx;
+			double V2yn = Vy2 + Coe * ny;
+			
+			ball.xspeed = V1xn;
+			ball.yspeed = V1yn;
+			other.xspeed = V2xn;
+			other.yspeed = V2yn;
+		
+		}
+	}
+	
 	private void handleWallCollision() {
 
 		if (x - radius <= PoolTable.LEFT) {
