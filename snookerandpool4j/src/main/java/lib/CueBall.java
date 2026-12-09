@@ -26,4 +26,11 @@ public class CueBall extends Ball {
 		setVelocity(velocity * Math.cos(angle),
 				velocity * Math.sin(angle));
 	}
+
+	@Override
+	public void paint() {
+		// TODO Auto-generated method stub
+		 eng.setColor(JGColor.white);
+		 eng.drawOval(x, y, radius * 2, radius * 2, true, true);
+	}
 }

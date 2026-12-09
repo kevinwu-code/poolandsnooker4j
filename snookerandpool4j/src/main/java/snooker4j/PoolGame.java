@@ -56,26 +56,26 @@ public class PoolGame extends JGEngine {
 		ball = new ArrayList<>();
 		
 		
-		ball.add(new SolidBall (780,350,12,JGColor.yellow));
+		ball.add(new SolidBall (780,350,12,JGColor.yellow,1));
 		
-		ball.add(new SolidBall (802,363,12,JGColor.red));
-		ball.add(new StripeBall(802,337,12,JGColor.red));
+		ball.add(new SolidBall (802,363,12,JGColor.red,3));
+		ball.add(new StripeBall(802,337,12,JGColor.red,11));
 		
-		ball.add(new StripeBall (824,376,12,JGColor.green));
-		ball.add(new SolidBall (824,350,12,JGColor.black));
-		ball.add(new SolidBall (824,324,12,JGColor.green));
+		ball.add(new StripeBall (824,376,12,JGColor.green,14));
+		ball.add(new SolidBall (824,350,12,JGColor.black,8));
+		ball.add(new SolidBall (824,324,12,JGColor.green,6));
 		
 		
-		ball.add(new StripeBall (846,389,12,JGColor.yellow));
-		ball.add(new SolidBall (846,363,12,JGColor.purple));
-		ball.add(new StripeBall (846,337,12,JGColor.maroon));
-		ball.add(new StripeBall (846,311,12,JGColor.orange));
+		ball.add(new StripeBall (846,389,12,JGColor.yellow,2));
+		ball.add(new SolidBall (846,363,12,JGColor.purple,4));
+		ball.add(new StripeBall (846,337,12,JGColor.maroon,15));
+		ball.add(new StripeBall (846,311,12,JGColor.orange,13));
 		
-		ball.add(new StripeBall (868,402,12,JGColor.purple));
-		ball.add(new SolidBall (868,376,12,JGColor.orange));
-		ball.add(new StripeBall (868,350,12,JGColor.blue));
-		ball.add(new SolidBall (868,324,12,JGColor.blue));
-		ball.add(new SolidBall (868,298,12,JGColor.maroon));
+		ball.add(new StripeBall (868,402,12,JGColor.purple,12));
+		ball.add(new SolidBall (868,376,12,JGColor.orange,5));
+		ball.add(new StripeBall (868,350,12,JGColor.blue,10));
+		ball.add(new SolidBall (868,324,12,JGColor.blue,2));
+		ball.add(new SolidBall (868,298,12,JGColor.maroon,7));
 		
 		
 		

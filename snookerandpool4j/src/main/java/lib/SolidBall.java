@@ -1,12 +1,32 @@
 package lib;
 
+import java.awt.Font;
+
 import jgame.JGColor;
+import jgame.JGFont;
 
 public class SolidBall extends Ball {
 
-	public SolidBall(double x, double y, double radius, JGColor color) {
-		super("SolidBall", x, y, radius, color);
+	public SolidBall(double x, double y, double radius, JGColor color,int number) {
+		super("SolidBall", x, y, radius, color,number);
 		// TODO Auto-generated constructor stub
 	}
 
+	@Override
+	public void paint() {
+		// TODO Auto-generated method stub
+		eng.setColor(color);
+		eng.drawOval(x, y, radius * 2, radius * 2,
+				true, true);
+		
+		eng.setColor(JGColor.white);
+		eng.drawOval(x, y, radius * 1.15, radius * 1.15, true, true);
+		
+		
+		eng.setFont(new JGFont("Arial", Font.BOLD, 10));
+		eng.setColor(JGColor.black);
+		eng.drawString(String.valueOf(number), x + 0.85, y - 2.2, 0);
+	}
+	
+	
 }
