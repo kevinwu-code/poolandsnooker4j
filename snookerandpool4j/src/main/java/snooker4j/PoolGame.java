@@ -78,40 +78,41 @@ public class PoolGame extends JGEngine {
 		balls.add(cueBall);
 
 		// Row 1
+
 		balls.add(new SolidBall(780, 350, 12,
-				YELLOW, 1));
+				YELLOW, 1, CollisionsIds.BALL));
 
 		balls.add(new SolidBall(802, 363, 12, RED,
-				3));
+				3, CollisionsIds.BALL));
 		balls.add(new StripeBall(802, 337, 12,
-				RED, 11));
+				RED, 11, CollisionsIds.BALL));
 
 		balls.add(new StripeBall(824, 376, 12,
-				GREEN, 14));
+				GREEN, 14, CollisionsIds.BALL));
 		balls.add(new SolidBall(824, 350, 12,
-				BLACK, 8));
+				BLACK, 8, CollisionsIds.BALL));
 		balls.add(new SolidBall(824, 324, 12,
-				GREEN, 6));
+				GREEN, 6, CollisionsIds.BALL));
 
 		balls.add(new StripeBall(846, 389, 12,
-				YELLOW, 2));
+				YELLOW, 2, CollisionsIds.BALL));
 		balls.add(new SolidBall(846, 363, 12,
-				PURPLE, 4));
+				PURPLE, 4, CollisionsIds.BALL));
 		balls.add(new StripeBall(846, 337, 12,
-				MAROON, 15));
+				MAROON, 15, CollisionsIds.BALL));
 		balls.add(new StripeBall(846, 311, 12,
-				ORANGE, 13));
+				ORANGE, 13, CollisionsIds.BALL));
 
 		balls.add(new StripeBall(868, 402, 12,
-				PURPLE, 12));
+				PURPLE, 12, CollisionsIds.BALL));
 		balls.add(new SolidBall(868, 376, 12,
-				ORANGE, 5));
+				ORANGE, 5, CollisionsIds.BALL));
 		balls.add(new StripeBall(868, 350, 12,
-				BLUE, 10));
+				BLUE, 10, CollisionsIds.BALL));
 		balls.add(new SolidBall(868, 324, 12,
-				BLUE, 2));
+				BLUE, 2, CollisionsIds.BALL));
 		balls.add(new SolidBall(868, 298, 12,
-				MAROON, 7));
+				MAROON, 7, CollisionsIds.BALL));
 	}
 
 	public boolean isAnyBallMoving() {
@@ -123,6 +124,9 @@ public class PoolGame extends JGEngine {
 	public void doFrame() {
 
 		moveObjects();
+
+		checkCollision(CollisionsIds.BALL,
+				CollisionsIds.BALL);
 
 		if (!isAnyBallMoving()) {
 			powerController.update();
