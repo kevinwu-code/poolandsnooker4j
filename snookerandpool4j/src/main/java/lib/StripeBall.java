@@ -7,8 +7,8 @@ import jgame.JGFont;
 
 public class StripeBall extends Ball {
 
-	public StripeBall(double x, double y, double radius, JGColor color,int number) {
-		super("StrupeBall", x, y, radius, color,number);
+	public StripeBall(double x, double y, double radius, JGColor color,int number,int COLLISION_ID) {
+		super("StrupeBall", x, y, radius, color,number,COLLISION_ID);
 		// TODO Auto-generated constructor stub
 	}
 
