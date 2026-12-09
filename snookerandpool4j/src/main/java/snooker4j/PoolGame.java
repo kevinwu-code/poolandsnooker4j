@@ -1,5 +1,14 @@
 package snooker4j;
 
+import static lib.PoolColors.BLACK;
+import static lib.PoolColors.BLUE;
+import static lib.PoolColors.GREEN;
+import static lib.PoolColors.MAROON;
+import static lib.PoolColors.ORANGE;
+import static lib.PoolColors.PURPLE;
+import static lib.PoolColors.RED;
+import static lib.PoolColors.YELLOW;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -65,49 +74,47 @@ public class PoolGame extends JGEngine {
 	private void initializeBalls() {
 
 		balls.clear();
-
-		// Cue ball
 		balls.add(cueBall);
 
 		// Row 1
 		balls.add(new SolidBall(780, 350, 12,
-				JGColor.yellow));
+				YELLOW));
 
 		// Row 2
-		balls.add(new SolidBall(802, 363, 12,
-				JGColor.red));
+		balls.add(
+				new SolidBall(802, 363, 12, RED));
 		balls.add(new StripeBall(802, 337, 12,
-				JGColor.red));
+				RED));
 
 		// Row 3
 		balls.add(new StripeBall(824, 376, 12,
-				JGColor.green));
+				GREEN));
 		balls.add(new SolidBall(824, 350, 12,
-				JGColor.black));
+				BLACK));
 		balls.add(new SolidBall(824, 324, 12,
-				JGColor.green));
+				GREEN));
 
 		// Row 4
 		balls.add(new StripeBall(846, 389, 12,
-				JGColor.yellow));
+				YELLOW));
 		balls.add(new SolidBall(846, 363, 12,
-				JGColor.purple));
+				PURPLE));
 		balls.add(new StripeBall(846, 337, 12,
-				JGColor.maroon));
+				MAROON));
 		balls.add(new StripeBall(846, 311, 12,
-				JGColor.orange));
+				ORANGE));
 
 		// Row 5
 		balls.add(new StripeBall(868, 402, 12,
-				JGColor.purple));
+				PURPLE));
 		balls.add(new SolidBall(868, 376, 12,
-				JGColor.orange));
+				ORANGE));
 		balls.add(new StripeBall(868, 350, 12,
-				JGColor.blue));
+				BLUE));
 		balls.add(new SolidBall(868, 324, 12,
-				JGColor.blue));
+				BLUE));
 		balls.add(new SolidBall(868, 298, 12,
-				JGColor.maroon));
+				MAROON));
 	}
 
 	public boolean isAnyBallMoving() {
