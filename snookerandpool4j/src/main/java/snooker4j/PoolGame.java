@@ -77,8 +77,6 @@ public class PoolGame extends JGEngine {
 
 		poolPockets = new PoolPockets(this);
 
-		pEngine = new PhysicsEngine(balls);
-
 		table = new PoolTable(this);
 
 		cueBall = new CueBall(350, 350, 12);
@@ -96,6 +94,8 @@ public class PoolGame extends JGEngine {
 		
 		hitT = new hitTimer(this);
 
+		pEngine = new PhysicsEngine(balls,
+				poolPockets);
 	}
 
 	private void initializeBalls() {
