@@ -5,7 +5,7 @@ import snooker4j.CollisionsIds;
 
 public class CueBall extends Ball {
 
-	private static final double MAX_SPEED = 25;
+	private static final double MAX_SPEED = 40;
 
 	public CueBall(double x, double y,
 			double radius) {
