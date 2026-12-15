@@ -59,12 +59,22 @@ public final class CollisionHandler {
 		}
 
 		// Top and bottom wall
-		if (ball.y - radius < PoolTable.TOP) {
 
-			ball.y = PoolTable.TOP + radius;
+		int middle = (PoolTable.LEFT
+				+ PoolTable.RIGHT) / 2 - 18;
 
-			if (ball.yspeed < 0)
-				ball.yspeed *= -WALL_RESTITUTION;
+		if (ball.x - radius < middle - 36
+				|| ball.x - radius > middle
+						+ 36) {
+
+			if (ball.y - radius < PoolTable.TOP) {
+
+				ball.y = PoolTable.TOP + radius;
+
+				if (ball.yspeed < 0)
+					ball.yspeed *= -WALL_RESTITUTION;
+			}
+
 		}
 
 		if (ball.y + radius > PoolTable.BOTTOM) {
