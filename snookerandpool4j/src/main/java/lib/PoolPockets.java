@@ -1,57 +1,101 @@
 package lib;
 
+import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
+import java.util.ArrayList;
+import java.util.List;
+
 import jgame.JGColor;
 import jgame.platform.JGEngine;
 
 public class PoolPockets {
 
 	private final JGEngine engine;
+	private final List<Pocket> pockets = new ArrayList<>();
+
+	private static final double RADIUS = 36;
+	
+	private double left;
+	private double right;
+	private double top;
+	private double bottom;
+	private double middle;
 
 	public PoolPockets(JGEngine engine) {
-		// TODO Auto-generated constructor stub
+
 		this.engine = engine;
+
+		initializePockets();
+	}
+
+	private void initializePockets() {
+
+		left = PoolTable.LEFT - 26;
+	    right = PoolTable.RIGHT - 10;
+
+		top = PoolTable.TOP - 26;
+		bottom = PoolTable.BOTTOM - 10;
+
+		middle = (PoolTable.LEFT
+				+ PoolTable.RIGHT) / 2.0  - 18;
+
+		// Top corners
+		pockets.add(
+				new Pocket(left, top, RADIUS));
+		pockets.add(
+				new Pocket(right, top, RADIUS));
+
+		// Bottom corners
+		pockets.add(
+				new Pocket(left, bottom, RADIUS));
+		pockets.add(new Pocket(right, bottom,
+				RADIUS));
+
+		// Middle pockets
+		pockets.add(
+				new Pocket(middle, top - 9, RADIUS));
+		pockets.add(new Pocket(middle, bottom + 9,
+				RADIUS));
+		
 	}
 
 	public void paint() {
+		 engine.setColor(JGColor.black);
+		 engine.drawRect(middle + 1, bottom + 10, 36, 20, true, false);
+		 engine.drawRect(middle + 1, top + 8, 36, 20, true, false);
+		 
+		 Graphics2D g2 = (Graphics2D) g;
 
-		// Draw top corners
-		engine.setColor(new JGColor(0, 0, 0));
-		engine.drawOval(PoolTable.LEFT - 15,
-				PoolTable.TOP - 15, 36, 36, true,
-				false);
+		 AffineTransform old = g2.getTransform();
 
-		engine.setColor(new JGColor(0, 0, 0));
-		engine.drawOval(PoolTable.RIGHT - 15,
-				PoolTable.TOP - 15, 36, 36, true,
-				false);
+		 g2.rotate(Math.toRadians(45), centerX, centerY);
 
-		// Draw bottom corners
-		engine.setColor(new JGColor(0, 0, 0));
-		engine.drawOval(PoolTable.LEFT - 15,
-				PoolTable.BOTTOM - 15, 36, 36,
-				true, false);
+		 engine.drawRect(x, y, width, height, true, false);
 
-		engine.setColor(new JGColor(0, 0, 0));
-		engine.drawOval(PoolTable.RIGHT - 15,
-				PoolTable.BOTTOM - 15, 36, 36,
-				true, false);
-
-		// Draw middle pockets
-
-		engine.setColor(new JGColor(0, 0, 0));
-		engine.drawOval(
-				(PoolTable.LEFT + PoolTable.RIGHT)
-						/ 2,
-				PoolTable.TOP - 15, 36, 36, true,
-				false);
-
-		engine.setColor(new JGColor(0, 0, 0));
-		engine.drawOval(
-				(PoolTable.LEFT + PoolTable.RIGHT)
-						/ 2,
-				PoolTable.BOTTOM - 15, 36, 36,
-				true, false);
-
+		 g2.setTransform(old);
+		 
+		 
+		 
+		 
+		 for (Pocket pocket : pockets) {
+				pocket.paint(engine);
+			}
+			
 	}
 
+	public Pocket checkCollision(Ball ball) {
+
+		for (Pocket pocket : pockets) {
+
+			if (pocket.contains(ball)) {
+				return pocket;
+			}
+		}
+
+		return null;
+	}
+
+	public List<Pocket> getPockets() {
+		return pockets;
+	}
 }

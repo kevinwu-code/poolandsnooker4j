@@ -24,10 +24,11 @@ import lib.PowerController;
 import lib.Raycast;
 import lib.SolidBall;
 import lib.StripeBall;
+import lib.hitTimer;
 
 public class PoolGame extends JGEngine {
 
-	public static final int WIDTH = 1200;
+	public static final int WIDTH = 1500;
 	public static final int HEIGHT = 700;
 
 	private final List<Ball> balls = new ArrayList<>();
@@ -41,7 +42,9 @@ public class PoolGame extends JGEngine {
 	private PhysicsEngine pEngine;
 	private PowerBar powerBar;
 	private PoolPockets poolPockets;
-
+	private hitTimer hitT;
+	private Timer timer;
+	private double seconds = 40;
 	public PoolGame() {
 		initEngine(WIDTH, HEIGHT);
 	}
@@ -56,12 +59,23 @@ public class PoolGame extends JGEngine {
 
 	@Override
 	public void initGame() {
+		
+		System.out.println("seconds: "+ seconds);
+		timer = new Timer(10) {
+			public void tick() {
+				seconds -= 0.01;
+				if(seconds == 0) {
+					timer.off();
+				}
+				hitT.updateTimer(seconds);
+				
+			}
+		};
+		timer.on();
 
 		setFrameRate(60, 2);
 
 		poolPockets = new PoolPockets(this);
-
-		pEngine = new PhysicsEngine(balls);
 
 		table = new PoolTable(this);
 
@@ -77,7 +91,11 @@ public class PoolGame extends JGEngine {
 				this, cueBall, cueStick);
 
 		powerBar = new PowerBar(this);
+		
+		hitT = new hitTimer(this);
 
+		pEngine = new PhysicsEngine(balls,
+				poolPockets);
 	}
 
 	private void initializeBalls() {
@@ -138,6 +156,9 @@ public class PoolGame extends JGEngine {
 
 		if (!isAnyBallMoving()) {
 			powerController.update();
+			
+			
+			
 		}
 
 		raycast.update();
@@ -165,6 +186,8 @@ public class PoolGame extends JGEngine {
 			cueStick.paint();
 			powerController.paint();
 		}
+		
+		hitT.paint();
 
 	}
 

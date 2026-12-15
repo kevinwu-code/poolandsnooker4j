@@ -1,5 +1,6 @@
 package lib;
 
+import java.util.Iterator;
 import java.util.List;
 
 public class PhysicsEngine {
@@ -11,8 +12,17 @@ public class PhysicsEngine {
 	private static final double RESTITUTION = 0.90;
 	private static final double STOP_THRESHOLD = 0.05;
 
+	private final PoolPockets poolPockets;
+
+	public PhysicsEngine(List<Ball> balls,
+			PoolPockets poolPockets) {
+		this.balls = balls;
+		this.poolPockets = poolPockets;
+	}
+
 	public PhysicsEngine(List<Ball> balls) {
 		this.balls = balls;
+		this.poolPockets = null;
 	}
 
 	public void update() {
@@ -23,9 +33,11 @@ public class PhysicsEngine {
 
 			integrate(dt);
 
+			handlePocketCollisions();
 			handleWallCollisions();
 
 			handleBallCollisions();
+
 		}
 
 		applyFriction();
@@ -63,6 +75,30 @@ public class PhysicsEngine {
 					CollisionHandler.resolve(a,
 							b);
 				}
+			}
+		}
+	}
+
+	private void handlePocketCollisions() {
+		Iterator<Ball> iterator = balls
+				.iterator();
+
+		while (iterator.hasNext()) {
+			Ball ball = iterator.next();
+
+			if (poolPockets.checkCollision(
+					ball) != null) {
+				if (ball instanceof CueBall) {
+					ball.x = 350;
+					ball.y = 350;
+
+					ball.setVelocity(0, 0);
+
+				} else {
+					ball.remove();
+					iterator.remove();
+				}
+
 			}
 		}
 	}
