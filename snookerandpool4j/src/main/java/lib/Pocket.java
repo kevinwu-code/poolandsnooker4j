@@ -1,3 +1,4 @@
+
 package lib;
 
 import jgame.JGColor;
@@ -34,7 +35,10 @@ public class Pocket {
 		// TODO: Render the pocket
 
 		engine.setColor(new JGColor(0, 0, 0));
-		engine.drawOval(x, y, radius, radius,
-				true, false);
+		
+		engine.drawOval(x, y, radius, radius, true, false);
+		
+		
 	}
+	
 }

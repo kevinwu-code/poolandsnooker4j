@@ -49,6 +49,7 @@ public class PoolGame extends JGEngine {
 	private Timer timer;
 	private double seconds = 40;
 
+	// Testing
 	public PoolGame() {
 		initEngine(WIDTH, HEIGHT);
 	}

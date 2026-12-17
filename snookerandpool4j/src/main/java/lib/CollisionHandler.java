@@ -63,9 +63,9 @@ public final class CollisionHandler {
 		int middle = (PoolTable.LEFT
 				+ PoolTable.RIGHT) / 2 - 18;
 
-		if (ball.x - radius < middle - 36
+		if (ball.x - radius < middle - 50
 				|| ball.x - radius > middle
-						+ 36) {
+						+ 50) {
 
 			if (ball.y - radius < PoolTable.TOP) {
 
