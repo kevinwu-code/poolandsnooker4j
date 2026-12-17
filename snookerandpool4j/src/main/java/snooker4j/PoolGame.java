@@ -32,7 +32,10 @@ public class PoolGame extends JGEngine {
 	public static final int HEIGHT = 700;
 
 	private final List<Ball> balls = new ArrayList<>();
-
+	private long lastFpsTime = System
+			.currentTimeMillis();
+	private int frameCount = 0;
+	private int currentFps = 0;
 	private PoolTable table;
 	private CueBall cueBall;
 	private CueStick cueStick;
@@ -45,6 +48,7 @@ public class PoolGame extends JGEngine {
 	private hitTimer hitT;
 	private Timer timer;
 	private double seconds = 40;
+
 	public PoolGame() {
 		initEngine(WIDTH, HEIGHT);
 	}
@@ -59,16 +63,16 @@ public class PoolGame extends JGEngine {
 
 	@Override
 	public void initGame() {
-		
-		System.out.println("seconds: "+ seconds);
+
+		System.out.println("seconds: " + seconds);
 		timer = new Timer(10) {
 			public void tick() {
 				seconds -= 0.01;
-				if(seconds == 0) {
+				if (seconds == 0) {
 					timer.off();
 				}
 				hitT.updateTimer(seconds);
-				
+
 			}
 		};
 		timer.on();
@@ -91,7 +95,7 @@ public class PoolGame extends JGEngine {
 				this, cueBall, cueStick);
 
 		powerBar = new PowerBar(this);
-		
+
 		hitT = new hitTimer(this);
 
 		pEngine = new PhysicsEngine(balls,
@@ -156,9 +160,7 @@ public class PoolGame extends JGEngine {
 
 		if (!isAnyBallMoving()) {
 			powerController.update();
-			
-			
-			
+
 		}
 
 		raycast.update();
@@ -166,7 +168,19 @@ public class PoolGame extends JGEngine {
 
 	@Override
 	public void paintFrame() {
+		super.paintFrame(); // Keep default engine drawing
 
+		frameCount++;
+		long now = System.currentTimeMillis();
+		if (now - lastFpsTime >= 1000) {
+			currentFps = frameCount;
+			frameCount = 0;
+			lastFpsTime = now;
+		}
+
+		// Draw the FPS counter in the top-left corner
+		drawString("FPS: " + currentFps, 10, 10,
+				-1);
 		if (table == null || raycast == null)
 			return;
 
@@ -186,7 +200,7 @@ public class PoolGame extends JGEngine {
 			cueStick.paint();
 			powerController.paint();
 		}
-		
+
 		hitT.paint();
 
 	}
