@@ -1,7 +1,4 @@
 package lib;
-
-import java.awt.Graphics2D;
-import java.awt.geom.AffineTransform;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,17 +60,31 @@ public class PoolPockets {
 		 engine.setColor(JGColor.black);
 		 engine.drawRect(middle + 1, bottom + 10, 36, 20, true, false);
 		 engine.drawRect(middle + 1, top + 8, 36, 20, true, false);
+	
+		 double[] x1 = {78.77, 104.65, 123.38, 97.50};
+		 double[] y1 = {104.11, 77.88, 96.61, 122.84};
 		 
-		 Graphics2D g2 = (Graphics2D) g;
-
-		 AffineTransform old = g2.getTransform();
-
-		 g2.rotate(Math.toRadians(45), centerX, centerY);
-
-		 engine.drawRect(x, y, width, height, true, false);
-
-		 g2.setTransform(old);
+		 double[] x2 = {123.38, 97.50, 78.77, 104.65};
+		 double[] y2 = {604.11, 577.88, 596.61, 622.84};
 		 
+		 double[] x3 = {1123.38, 1097.50, 1078.77, 1104.65};
+		 double[] y3 = {104.11, 77.88, 96.61, 122.84};
+		
+		 double[] x4 = {1078.77, 1104.65, 1123.38, 1097.50};
+		 double[] y4 = {604.11, 577.88, 596.61, 622.84};
+		 
+		 JGColor[] col = {
+				    JGColor.black,
+				    JGColor.black,
+				    JGColor.black,
+				    JGColor.black
+				};
+		 
+		 engine.drawPolygon(x1, y1, col, 4, true, false);
+		 engine.drawPolygon(x2, y2, col, 4, true, false);
+		 engine.drawPolygon(x3, y3, col, 4, true, false);
+		 engine.drawPolygon(x4, y4, col, 4, true, false);
+
 		 
 		 
 		 
